@@ -1,4 +1,6 @@
-public class CompteCourant extends CompteBancaire {
+public class CompteCourant extends CompteBancaire implements Releve {
+    @Override
+    public void genererReleve();
     private double decouvert;
     public CompteCourant (String nomCompte, int numeroCompte, double decouvert){
         super(nomCompte, numeroCompte);
@@ -19,5 +21,10 @@ public class CompteCourant extends CompteBancaire {
     public void afficher() {
         super.afficher();
         System.out.println("Votre découvert autorisé est de " + decouvert);
+    }
+
+    @Override
+    public double calculerFraisMensuels() {
+        return 2;
     }
 }

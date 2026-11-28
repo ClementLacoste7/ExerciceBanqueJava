@@ -1,4 +1,4 @@
-public class CompteBancaire {
+public abstract class CompteBancaire {
     protected String nomCompte;
     protected int numeroCompte;
     protected double solde;
@@ -50,5 +50,9 @@ public class CompteBancaire {
 
     public void afficher() {
         System.out.println("Bonjour " + nomCompte + " au numéro de compte : " + numeroCompte + " votre solde est de " + solde + " euros");
+    }
+    public abstract double calculerFraisMensuels();
+    public interface Releve {
+        void genererReleve();
     }
 }

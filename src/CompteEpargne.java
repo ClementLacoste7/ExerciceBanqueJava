@@ -13,5 +13,9 @@ public class CompteEpargne extends CompteBancaire {
         super.afficher();
         System.out.println("Votre taux d'épargne est de " + taux);
     }
+    @Override
+    public double calculerFraisMensuels() {
+        return 0;
+    }
 
 }
