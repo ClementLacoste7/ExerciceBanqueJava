@@ -1,6 +1,8 @@
-public class CompteCourant extends CompteBancaire implements Releve {
+public class CompteCourant extends CompteBancaire {
     @Override
-    public void genererReleve();
+    public void genererReleve(){
+        System.out.println("Bonjour " + nomCompte + " au numéro de compte : " + numeroCompte + " vos frais de compte mensuels sont de " + calculerFraisMensuels() + " euros" + " et un solde total de : " + solde);
+    }
     private double decouvert;
     public CompteCourant (String nomCompte, int numeroCompte, double decouvert){
         super(nomCompte, numeroCompte);

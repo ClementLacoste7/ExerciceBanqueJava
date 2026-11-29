@@ -1,5 +1,3 @@
-import java.awt.*;
-
 public class Main {
    public static void main(String[] args) {
       CompteBancaire[] comptes = new CompteBancaire[4];
@@ -13,12 +11,19 @@ public class Main {
       comptes[3].deposer(200);
       for (int i = 0; i < 4; i++){
          comptes[i].afficher();
+         comptes[i].genererReleve();
       }
       double sommeSolde = 0;
       for (int i = 0; i < 4; i ++){
          sommeSolde += comptes[i].getSolde();
       }
+      double sommeFrais = 0;
+      for (int i = 0; i < 4; i ++){
+         sommeFrais += comptes[i].calculerFraisMensuels();
+      }
+
       System.out.println("La somme totale de la banque est de " + sommeSolde);
+      System.out.println("La somme totale des frais enregistrés par la banque est de " + sommeFrais);
 
 
    }
