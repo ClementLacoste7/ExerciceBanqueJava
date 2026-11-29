@@ -1,32 +1,30 @@
 public class CompteCourant extends CompteBancaire {
-    @Override
-    public void genererReleve(){
-        System.out.println("Bonjour " + nomCompte + " au numéro de compte : " + numeroCompte + " vos frais de compte mensuels sont de " + calculerFraisMensuels() + " euros" + " et un solde total de : " + solde);
+    private double decouvertAutorise;
+
+    public CompteCourant(String titulaire, int numeroCompte, double decouvertAutorise) {
+        super(titulaire, numeroCompte);
+        this.decouvertAutorise = decouvertAutorise;
     }
-    private double decouvert;
-    public CompteCourant (String nomCompte, int numeroCompte, double decouvert){
-        super(nomCompte, numeroCompte);
-        this.decouvert = decouvert;
-    }
+
     @Override
-    public void retirer(double montantRetrait) {
-        double soldeApres = getSolde() - montantRetrait;
-        if (montantRetrait <= 0){
-            System.out.println("Veuillez saisir un montant supérieur à 0");
-        } else if (soldeApres < decouvert) {
-            System.out.println("Retrait refusé, montant de découvert autorisé atteint");
+    public void retirer(double montant) {
+        if (montant <= 0) {
+            System.out.println("Retrait refusé, le montant doit être supérieur à 0");
+        } else if (solde - montant < -decouvertAutorise) {
+            System.out.println("Retrait refusé, découvert autorisé dépassé");
         } else {
-            solde -= montantRetrait;
+            solde -= montant;
         }
-    }
-    @Override
-    public void afficher() {
-        super.afficher();
-        System.out.println("Votre découvert autorisé est de " + decouvert);
     }
 
     @Override
     public double calculerFraisMensuels() {
         return 2;
+    }
+
+    @Override
+    public void afficher() {
+        super.afficher();
+        System.out.println("Découvert autorisé de " + decouvertAutorise + " euros");
     }
 }

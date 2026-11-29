@@ -1,55 +1,64 @@
 public abstract class CompteBancaire implements Releve {
-    protected String nomCompte;
-    protected int numeroCompte;
+    private String titulaire;
+    private int numeroCompte;
     protected double solde;
 
-    public CompteBancaire(String nomCompte, int numeroCompte) {
-        this.solde = 0;
-        this.nomCompte = nomCompte;
+    public CompteBancaire(String titulaire, int numeroCompte) {
+        this.titulaire = titulaire;
         this.numeroCompte = numeroCompte;
+        this.solde = 0;
     }
 
-    public String getNomCompte(){
-        return this.nomCompte;
+    public String getTitulaire() {
+        return titulaire;
     }
 
-    public int getNumeroCompte(){
-        return this.numeroCompte;
+    public int getNumeroCompte() {
+        return numeroCompte;
     }
 
-    public double getSolde(){
-        return this.solde;
+    public double getSolde() {
+        return solde;
     }
 
-    public void setNomCompte (String nomCompte){
-        if (!nomCompte.isEmpty()){
-            this.nomCompte = nomCompte;
-            System.out.println("Votre nouveau nom de compte est : " + nomCompte);
-        }else {
-            System.out.println("Veuillez saisir un nom");
-        }
-    }
-
-    public void deposer(double montantAjout) {
-        if (montantAjout <= 0){
-            System.out.println("Veuillez saisir un montant supérieur à 0");
+    public void setTitulaire(String titulaire) {
+        if (titulaire == null || titulaire.isEmpty()) {
+            System.out.println("Le nom du titulaire ne peut pas être vide");
         } else {
-            solde += montantAjout;
+            this.titulaire = titulaire;
         }
     }
 
-    public void retirer(double montantRetrait) {
-        if (montantRetrait <= 0){
-            System.out.println("Veuillez saisir un montant supérieur à 0");
-        } else if (montantRetrait > solde) {
+    public void deposer(double montant) {
+        if (montant <= 0) {
+            System.out.println("Dépôt refusé, le montant doit être supérieur à 0");
+        } else {
+            solde += montant;
+        }
+    }
+
+    public void retirer(double montant) {
+        if (montant <= 0) {
+            System.out.println("Retrait refusé, le montant doit être supérieur à 0");
+        } else if (montant > solde) {
             System.out.println("Retrait refusé, solde insuffisant");
         } else {
-            solde -= montantRetrait;
+            solde -= montant;
         }
     }
 
-    public void afficher() {
-        System.out.println("Bonjour " + nomCompte + " au numéro de compte : " + numeroCompte + " votre solde est de " + solde + " euros");
-    }
     public abstract double calculerFraisMensuels();
+
+    public void afficher() {
+        System.out.println("Compte n°" + numeroCompte + " de " + titulaire + ", solde de " + solde + " euros");
+    }
+
+    @Override
+    public void genererReleve() {
+        System.out.println("Relevé du compte n°" + numeroCompte);
+        System.out.println("Titulaire " + titulaire);
+        System.out.println("Solde " + solde + " euros");
+        System.out.println("Frais du mois " + calculerFraisMensuels() + " euros");
+        System.out.println();
+    }
 }

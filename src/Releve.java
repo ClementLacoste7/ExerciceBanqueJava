@@ -1,3 +1,3 @@
 public interface Releve {
-        void genererReleve();
-    }
+    void genererReleve();
+}

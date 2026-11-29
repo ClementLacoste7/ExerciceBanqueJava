@@ -1,25 +1,24 @@
-public class CompteEpargne extends CompteBancaire implements Releve {
-    @Override
-    public void genererReleve(){
-        System.out.println("Bonjour " + nomCompte + " au numéro de compte : " + numeroCompte + " vos frais de compte mensuels sont de " + calculerFraisMensuels() + " euros" + " et un solde total de : " + solde);
-    }
+public class CompteEpargne extends CompteBancaire {
     private double taux;
-    public CompteEpargne (String nomCompte, int numeroCompte,double taux){
-        super(nomCompte, numeroCompte);
+
+    public CompteEpargne(String titulaire, int numeroCompte, double taux) {
+        super(titulaire, numeroCompte);
         this.taux = taux;
     }
-    public void appliquerInterets(){
-       double interets = getSolde() * taux;
-       deposer(interets);
+
+    public void appliquerInterets() {
+        double interets = solde * taux;
+        deposer(interets);
     }
-    @Override
-    public void afficher() {
-        super.afficher();
-        System.out.println("Votre taux d'épargne est de " + taux);
-    }
+
     @Override
     public double calculerFraisMensuels() {
         return 0;
     }
 
+    @Override
+    public void afficher() {
+        super.afficher();
+        System.out.println("Taux d'intérêt de " + (taux * 100) + " %");
+    }
 }
