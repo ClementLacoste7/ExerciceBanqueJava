@@ -10,10 +10,10 @@ public abstract class CompteBancaire implements Releve {
     }
 
     public String getTitulaire() {
-        return titulaire;
+           return titulaire;
     }
 
-    public int getNumeroCompte() {
+    public int getNumeroCompte(){
         return numeroCompte;
     }
 
