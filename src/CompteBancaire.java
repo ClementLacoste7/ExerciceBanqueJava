@@ -37,11 +37,11 @@ public abstract class CompteBancaire implements Releve {
         }
     }
 
-    public void retirer(double montant) {
+    public void retirer(double montant) throws SoldeInsuffisantException {
         if (montant <= 0) {
             System.out.println("Retrait refusé, le montant doit être supérieur à 0");
         } else if (montant > solde) {
-            System.out.println("Retrait refusé, solde insuffisant");
+            throw new SoldeInsuffisantException("Retrait refusé, solde insuffisant");
         } else {
             solde -= montant;
         }
